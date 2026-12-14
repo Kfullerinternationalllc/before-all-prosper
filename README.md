@@ -1,11 +1,9 @@
 # BEFORE ALL PROSPER
-Storefront for BEFORE ALL PROSPER, a brand of K Fuller International Inc.
 
-Static front end (HTML/CSS/JS modules, no build step) + Supabase (Postgres, Auth, Storage). Deploy on Vercel or Netlify.
+Pre-launch storefront for BEFORE ALL PROSPER, a brand of K Fuller International Inc. The static front end uses HTML, CSS, and JavaScript modules with no build step.
 
 - Setup and launch steps: [DEPLOY.md](DEPLOY.md)
-- Database: `supabase/schema.sql`
-- Order email function: `supabase/functions/notify-order`
-- Config: `config.js` (public values only; never commit service_role or API keys)
+- Static assets: `public/`
+- Cloudflare Workers configuration: `wrangler.jsonc`
 
-Online payments are disabled until legal and payment-provider approvals are complete.
+This is currently a pre-launch landing page; Supabase ordering and catalog features are not configured yet. Online payments are disabled until legal and payment-provider approvals are complete.
