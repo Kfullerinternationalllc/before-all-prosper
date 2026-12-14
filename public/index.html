@@ -16,7 +16,7 @@
         <span>BEFORE</span>
         <span>ALL PROSPER</span>
       </a>
-      <nav class="header-nav"><a class="header-link" href="#store">Shop</a><a class="header-link" href="#story">Our approach ↗</a><a class="cart-link" href="#store">Bag <span id="cart-count">0</span></a></nav>
+      <nav class="header-nav"><a class="header-link" href="#store">Shop</a><a class="header-link" href="#story">Our approach ↗</a><a class="cart-link" href="#cart-panel" aria-label="View shopping cart">Cart <span id="cart-count">0</span></a></nav>
     </header>
 
     <main>
@@ -47,7 +47,7 @@
   <div class="store-heading"><div><p class="eyebrow">The first collection</p><h2 id="store-title">Collectibles with<br><em>character.</em></h2></div><p class="store-intro">Explore the opening selection of collectible figures. Add multiple quantities to your bag and place your order for local delivery.</p></div>
   <p class="delivery-note">LOCAL DELIVERY · LITTLE ROCK &amp; NORTH LITTLE ROCK · $5 DELIVERY · FREE ON ORDERS $75+</p>
   <div id="product-grid" class="product-grid" aria-live="polite"><p class="loading-note">Preparing the collection…</p></div>
-  <section class="cart-panel" aria-labelledby="cart-title"><div class="cart-heading"><h3 id="cart-title">Your bag</h3><span id="cart-subtotal">$0.00</span></div><div id="cart-items"><p class="empty-cart">Your bag is waiting for something good.</p></div>
+  <section class="cart-panel" id="cart-panel" aria-labelledby="cart-title"><div class="cart-heading"><h3 id="cart-title">Your bag</h3><span id="cart-subtotal">$0.00</span></div><div id="cart-items"><p class="empty-cart">Your bag is waiting for something good.</p></div>
   <form id="checkout-form" class="checkout-form"><label for="customer-name">Full name</label><input id="customer-name" type="text" autocomplete="name" required maxlength="100" placeholder="Your full name"><label for="customer-email">Email for order updates</label><input id="customer-email" type="email" autocomplete="email" required placeholder="you@example.com"><label for="customer-phone">Phone number</label><input id="customer-phone" type="tel" autocomplete="tel" required placeholder="(501) 555-0123"><label for="delivery-address">Street address</label><input id="delivery-address" type="text" autocomplete="street-address" required maxlength="160" placeholder="Street address and apartment"><label for="delivery-city">Delivery city</label><select id="delivery-city" autocomplete="address-level2" required><option value="">Choose your delivery area</option><option>Little Rock</option><option>North Little Rock</option></select><label for="delivery-zip">ZIP code</label><input id="delivery-zip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required placeholder="72201"><input type="hidden" id="delivery-state" value="AR"><p class="checkout-hint">Delivery is limited to verified Little Rock and North Little Rock, Arkansas ZIP codes. $5 delivery under $75; free delivery at $75 or more. No card payments are collected online. Pay cash in person when your order is delivered.</p><button class="checkout-button" id="checkout-button" type="submit" disabled>Place order · Pay cash on delivery</button><p id="checkout-message" class="checkout-message" role="status"></p></form></section>
 </section>
       <section class="story" id="story" aria-labelledby="story-title">
@@ -71,6 +71,7 @@
       </section>
     </main>
 
+    <a class="floating-cart" href="#cart-panel" aria-label="View shopping cart"> <span aria-hidden="true">▣</span> View cart <strong id="floating-cart-count">0</strong></a>
     <footer class="site-footer">
       <a class="footer-wordmark" href="/" aria-label="Before All Prosper home">BAP<span>.</span></a>
       <p>BEFORE ALL PROSPER <span aria-hidden="true">·</span> K FULLER INTERNATIONAL INC.</p>
