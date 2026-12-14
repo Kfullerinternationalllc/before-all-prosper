@@ -43,31 +43,6 @@ async function createCashOrder(request,env){
  return json({orderNumber:requestId.slice(0,8).toUpperCase(),totalCents:total,deliveryCents:delivery,paymentMethod:"cash_on_delivery"},201);
 }
 
-const ADMIN_EMAIL="Kfullerinternational@gmail.com";
-const b64url=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-const fromB64url=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));
-async function signSession(payload,password){const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),{name:"HMAC",hash:"SHA-256"},false,["sign"]);return b64url(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(payload)))}
-async function sessionValid(request,env){if(!env.ADMIN_PASSWORD)return false;const m=(request.headers.get("cookie")||"").match(/(?:^|; )bap_admin=([^;]+)/);if(!m)return false;const [payload,sig]=m[1].split(".");if(!payload||!sig)return false;let data;try{data=JSON.parse(new TextDecoder().decode(fromB64url(payload)))}catch{return false}if(data.email!==ADMIN_EMAIL||!Number.isFinite(data.exp)||data.exp<Date.now())return false;return same(sig,await signSession(payload,env.ADMIN_PASSWORD))}
-async function admin(request,env,url){
- if(url.pathname==="/api/admin/login"&&request.method==="POST"){
-  if(!env.ADMIN_PASSWORD)return json({error:"Administrator password is not configured yet."},503);
-  let body;try{body=await request.json()}catch{return json({error:"Invalid sign-in details."},400)}
-  if(!same(String(body.email||"").trim().toLowerCase(),ADMIN_EMAIL.toLowerCase())||!same(String(body.password||""),env.ADMIN_PASSWORD))return json({error:"Email or password is incorrect."},401);
-  const payload=b64url(new TextEncoder().encode(JSON.stringify({email:ADMIN_EMAIL,exp:Date.now()+43200000})));
-  const signature=await signSession(payload,env.ADMIN_PASSWORD);
-  return json({success:true,email:ADMIN_EMAIL},200,{"set-cookie":"bap_admin="+payload+"."+signature+"; HttpOnly; Secure; SameSite=Strict; Path=/api/admin; Max-Age=43200"});
- }
- if(url.pathname==="/api/admin/logout"&&request.method==="POST")return json({success:true},200,{"set-cookie":"bap_admin=; HttpOnly; Secure; SameSite=Strict; Path=/api/admin; Max-Age=0"});
- if(!await sessionValid(request,env))return json({error:"Please sign in to continue."},401);
- if(url.pathname==="/api/admin/session"&&request.method==="GET")return json({email:ADMIN_EMAIL});
- if(url.pathname==="/api/admin/orders"&&request.method==="GET"){
-  const r=await env.DB.prepare("SELECT id,email,requested_city,subtotal_cents,delivery_cents,total_cents,payment_status,fulfillment_status,customer_name,customer_phone,shipping_address_json,created_at FROM orders ORDER BY created_at DESC LIMIT 100").all();
-  const orders=r.results||[];for(const o of orders){const it=await env.DB.prepare("SELECT product_name,unit_amount_cents,quantity FROM order_items WHERE order_id=?").bind(o.id).all();o.items=it.results||[]}return json(orders)
- }
- const match=url.pathname.match(/^\/api\/admin\/orders\/([0-9a-f-]{36})\/fulfillment$/i);
- if(request.method==="PATCH"&&match){let body;try{body=await request.json()}catch{return json({error:"Invalid request."},400)}const allowed=["unfulfilled","preparing","out_for_delivery","delivered"];if(!allowed.includes(body.status))return json({error:"Invalid status."},400);const r=await env.DB.prepare("UPDATE orders SET fulfillment_status=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND payment_status IN ('paid','cash_due')").bind(body.status,match[1]).run();return json({success:r.meta.changes>0})}
- return json({error:"Not found"},404);
-}
 export default {async fetch(request,env){const url=new URL(request.url);
  if(url.pathname==="/api/products"&&request.method==="GET")return json(PRODUCTS);
  if(url.pathname==="/api/orders"&&request.method==="POST")return createCashOrder(request,env);
