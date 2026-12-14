@@ -45,7 +45,7 @@ async function createCashOrder(request,env){
 
 const ADMIN_EMAIL="Kfullerinternational@gmail.com";
 const b64url=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-const fromB64url=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((s.length+3)%4)),c=>c.charCodeAt(0));
+const fromB64url=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")+"=".repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));
 async function signSession(payload,password){const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),{name:"HMAC",hash:"SHA-256"},false,["sign"]);return b64url(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(payload)))}
 async function sessionValid(request,env){if(!env.ADMIN_PASSWORD)return false;const m=(request.headers.get("cookie")||"").match(/(?:^|; )bap_admin=([^;]+)/);if(!m)return false;const [payload,sig]=m[1].split(".");if(!payload||!sig)return false;let data;try{data=JSON.parse(new TextDecoder().decode(fromB64url(payload)))}catch{return false}if(data.email!==ADMIN_EMAIL||!Number.isFinite(data.exp)||data.exp<Date.now())return false;return same(sig,await signSession(payload,env.ADMIN_PASSWORD))}
 async function admin(request,env,url){
