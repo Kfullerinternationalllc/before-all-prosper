@@ -1,23 +1,29 @@
 # Deploying BEFORE ALL PROSPER
 
-This repository is a no-build static site. Wrangler serves the files in `public/`.
-
-## Cloudflare Workers
-
-Use the repository root as the project directory and run:
-
+## Create and bind D1
+Create a database named `before-all-prosper-orders`:
 ```sh
-npx wrangler deploy
+npx wrangler d1 create before-all-prosper-orders
+```
+Replace the placeholder database ID in `wrangler.jsonc` with the returned ID, then apply the schema:
+```sh
+npx wrangler d1 migrations apply before-all-prosper-orders --remote
 ```
 
-`wrangler.jsonc` points Wrangler to the static assets directory. No build command or output directory is required. In a connected Cloudflare project, set the deploy command to `npx wrangler deploy`.
+## Configure secrets
+```sh
+npx wrangler secret put STRIPE_SECRET_KEY
+npx wrangler secret put STRIPE_WEBHOOK_SECRET
+npx wrangler secret put ADMIN_TOKEN
+```
+Use a restricted Stripe API key with the required Checkout permissions where possible. Configure a Stripe webhook at `https://YOUR-DOMAIN/api/stripe-webhook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, and `checkout.session.async_payment_failed`. Store its signing secret as `STRIPE_WEBHOOK_SECRET`. Test the complete flow with Stripe test credentials and test webhook events before switching to live credentials.
 
-## Local preview
-
+## Preview and deploy
 ```sh
 npx wrangler dev
+npx wrangler deploy
 ```
+Do not deploy until the D1 ID, migration, secrets, webhook, and admin token are configured. For local testing, use a local `.dev.vars` file with test-only values; never commit it.
 
-## Before launch
-
-The current page is a pre-launch landing page; it does not yet connect to Supabase or collect orders. Add the approved catalog and backend configuration before enabling storefront functionality. Online payments remain disabled until legal and payment-provider approvals are complete. Never put a Supabase `service_role` key or other secret in client-side files.
+## Order operations
+Visit `/admin.html` and enter the `ADMIN_TOKEN` to view orders and update fulfillment. Payment status is confirmed by signed Stripe webhooks, not by the browser success page.
