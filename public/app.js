@@ -13,7 +13,7 @@ if(new URLSearchParams(location.search).get("order")==="received"){
 function renderCart(){
  const rows=Object.entries(state.cart).filter(([,q])=>q>0);
  const subtotal=rows.reduce((sum,[id,q])=>sum+(state.products.find(p=>p.id===id)?.price||0)*q,0);
- $("#cart-count").textContent=rows.reduce((sum,[,q])=>sum+q,0);$("#cart-subtotal").textContent=money(subtotal);
+ const count=rows.reduce((sum,[,q])=>sum+q,0);$("#cart-count").textContent=count;$("#floating-cart-count").textContent=count;$("#cart-subtotal").textContent=money(subtotal);
  $("#cart-items").innerHTML=rows.length?rows.map(([id,q])=>{const p=state.products.find(x=>x.id===id);if(!p)return"";return '<div class="cart-item"><div><strong>'+esc(p.name)+'</strong><span>'+money(p.price)+' each</span></div><div class="quantity-control"><button type="button" data-id="'+id+'" data-step="-1" aria-label="Remove one '+esc(p.name)+'">−</button><span>'+q+'</span><button type="button" data-id="'+id+'" data-step="1" aria-label="Add one '+esc(p.name)+'">＋</button></div><strong>'+money(p.price*q)+'</strong></div>'}).join(""):'<p class="empty-cart">Your bag is waiting for something good.</p>';
  $("#checkout-button").disabled=!rows.length||!CHECKOUT_ENABLED;
  $("#checkout-button").textContent=CHECKOUT_ENABLED?"Place order · Pay cash on delivery":"Orders temporarily unavailable";
