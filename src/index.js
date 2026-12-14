@@ -51,12 +51,12 @@ async function checkout(request,env){
  await env.DB.batch(items.map(p=>env.DB.prepare("INSERT OR IGNORE INTO order_items (order_id,product_id,product_name,unit_amount_cents,quantity) VALUES (?,?,?,?,?)").bind(requestId,p.id,p.name,p.price,p.quantity)));
  const params={mode:"payment",customer_email:email,success_url:new URL("/?checkout=success",request.url).toString(),cancel_url:new URL("/#store",request.url).toString(),"metadata[order_id]":requestId,"metadata[delivery_city]":city,"integration_identifier":"bapstore"+Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>"abcdefghijklmnopqrstuvwxyz"[x%26]).join("")};
  items.forEach((p,i)=>{
-  params[`line_items[${i}][price_data][currency]"]="usd";
-  params[`line_items[${i}][price_data][product_data][name]"]=p.name;
-  params[`line_items[${i}][price_data][unit_amount]"]=String(p.price);
-  params[`line_items[${i}][quantity]"]=String(p.quantity);
+  params["line_items["+i+"][price_data][currency]"]="usd";
+  params["line_items["+i+"][price_data][product_data][name]"]=p.name;
+  params["line_items["+i+"][price_data][unit_amount]"]=String(p.price);
+  params["line_items["+i+"][quantity]"]=String(p.quantity);
  });
- if(delivery){const i=items.length;params[`line_items[${i}][price_data][currency]"]="usd";params[`line_items[${i}][price_data][product_data][name]"]="Local delivery";params[`line_items[${i}][price_data][unit_amount]"]=String(delivery);params[`line_items[${i}][quantity]"]="1";}
+ if(delivery){const i=items.length;params["line_items["+i+"][price_data][currency]"]="usd";params["line_items["+i+"][price_data][product_data][name]"]="Local delivery";params["line_items["+i+"][price_data][unit_amount]"]=String(delivery);params["line_items["+i+"][quantity]"]="1";}
  try{
   const s=await stripe(env,"checkout/sessions",params,"bap-order-"+requestId);
   await env.DB.prepare("UPDATE orders SET checkout_session_id=?,updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(s.id,requestId).run();
