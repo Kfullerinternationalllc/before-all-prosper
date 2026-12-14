@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" fill="none">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#73563d"/><stop offset=".55" stop-color="#28241e"/><stop offset="1" stop-color="#11130f"/></linearGradient>
+    <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#b58a54"/><stop offset="1" stop-color="#34271c"/></linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h300v340H0z"/>
+  <path d="m0 103 72-15 39 22 37-32 44 17 52-45 56 24v24l-62 7-48 38-50-12-52 27-44-11-44 20z" fill="#c4a06a" opacity=".35"/>
+  <path d="m229 23-39 97h32l-52 82 22-69h-33l53-110z" fill="#f1d289"/>
+  <path d="M150 108 104 153l18 13-25 43 23 20-18 49h96l-17-49 23-20-25-43 18-13z" fill="url(#stone)" stroke="#d4b377" stroke-width="3"/>
+  <path d="m150 121-15 38 15 11 15-11z" fill="#3a2b20"/>
+  <path d="m120 170 30 18 30-18m-54 42 24 15 24-15m-38 37h28" stroke="#e2c17c" stroke-opacity=".75" stroke-width="3"/>
+  <path d="M88 287h124l25 23H63z" fill="#171914" stroke="#9e7a4d" stroke-width="2"/>
+  <path d="M28 310h244" stroke="#d4b377" stroke-opacity=".55"/>
+  <circle cx="55" cy="63" r="3" fill="#f4d994"/><circle cx="80" cy="43" r="2" fill="#f4d994"/><circle cx="268" cy="112" r="2" fill="#f4d994"/>
+</svg>
