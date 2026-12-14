@@ -16,7 +16,7 @@
         <span>BEFORE</span>
         <span>ALL PROSPER</span>
       </a>
-      <a class="header-link" href="#story">Our approach <span aria-hidden="true">↗</span></a>
+      <nav class="header-nav"><a class="header-link" href="#store">Shop</a><a class="header-link" href="#story">Our approach ↗</a><a class="cart-link" href="#store">Bag <span id="cart-count">0</span></a></nav>
     </header>
 
     <main>
@@ -43,15 +43,21 @@
         </div>
       </section>
 
+      <section class="store-section" id="store" aria-labelledby="store-title">
+  <div class="store-heading"><div><p class="eyebrow">The first collection</p><h2 id="store-title">Collectibles with<br><em>character.</em></h2></div><p class="store-intro">Explore the opening selection of collectible figures. Add multiple quantities to your bag and make it yours.</p></div>
+  <p class="delivery-note">LOCAL DELIVERY · LITTLE ROCK &amp; NORTH LITTLE ROCK · $5 DELIVERY · FREE ON ORDERS $75+</p>
+  <div id="product-grid" class="product-grid" aria-live="polite"><p class="loading-note">Preparing the collection…</p></div>
+  <section class="cart-panel" aria-labelledby="cart-title"><div class="cart-heading"><h3 id="cart-title">Your bag</h3><span id="cart-subtotal">$0.00</span></div><div id="cart-items"><p class="empty-cart">Your bag is waiting for something good.</p></div>
+  <form id="checkout-form" class="checkout-form"><label for="customer-email">Email for order updates</label><input id="customer-email" type="email" autocomplete="email" required placeholder="you@example.com"><label for="delivery-city">Delivery city</label><select id="delivery-city" required><option value="">Choose your delivery area</option><option>Little Rock</option><option>North Little Rock</option></select><p class="checkout-hint">Stripe securely collects your delivery address and phone number during checkout. Only Little Rock and North Little Rock addresses are accepted.</p><button class="checkout-button" id="checkout-button" type="submit" disabled>Continue to secure checkout</button><p id="checkout-message" class="checkout-message" role="status"></p></form></section>
+</section>
       <section class="story" id="story" aria-labelledby="story-title">
         <p class="eyebrow">Our point of view</p>
         <div class="story-content">
           <h2 id="story-title">Prosperity is<br>something we <em>build.</em></h2>
           <div class="story-note">
             <p>
-              We’re preparing the first chapter of BEFORE ALL PROSPER. The
-              storefront is in the works, and we look forward to sharing more
-              when it’s ready.
+              We bring together distinctive finds and collectibles with a focus on
+              quality, character, and the next chapter.
             </p>
             <p class="company-line">A brand of K Fuller International Inc.</p>
           </div>
