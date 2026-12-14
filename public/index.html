@@ -1,81 +1,69 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#11130f">
-    <meta name="description" content="BEFORE ALL PROSPER — collectible figures, local delivery, and cash payment upon delivery.">
-    <title>BEFORE ALL PROSPER</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/styles.css">
-    <script type="module" src="/app.js"></script>
-  </head>
-  <body>
-    <header class="site-header">
-      <a class="wordmark" href="/" aria-label="Before All Prosper home">
-        <span>BEFORE</span>
-        <span>ALL PROSPER</span>
-      </a>
-      <nav class="header-nav"><a class="header-link" href="#store">Shop</a><a class="header-link" href="#story">Our approach ↗</a><a class="cart-link" href="#cart-panel" aria-label="View shopping cart">Cart <span id="cart-count">0</span></a></nav>
-    </header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="Shop the BEFORE ALL PROSPER collectible figure collection. Local delivery in Little Rock and North Little Rock. Pay cash upon delivery.">
+  <title>BEFORE ALL PROSPER — Collectibles</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="topline">LOCAL DELIVERY · LITTLE ROCK + NORTH LITTLE ROCK</div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Before All Prosper home"><span class="brand-mark">B</span><span class="brand-name">BEFORE ALL<br>PROSPER</span></a>
+    <a class="header-cart" href="#cart-panel" aria-label="Open shopping bag"><span>Bag</span><b id="cart-count">0</b></a>
+  </header>
 
-    <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot"></span> A new chapter is taking shape</p>
-          <h1 id="hero-title">Made for<br>what comes <em>next.</em></h1>
-          <p class="hero-description">
-            BEFORE ALL PROSPER is built on a simple belief: the future belongs to
-            those who make it with purpose.
-          </p>
-          <a class="text-link" href="#story">Get to know us <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="hero-art" role="img" aria-label="Abstract sunrise over a horizon">
-          <div class="sun"></div>
-          <div class="horizon horizon-back"></div>
-          <div class="horizon horizon-front"></div>
-          <p class="art-caption">THE WORK IS JUST BEGINNING</p>
-          <span class="art-index">01 / 01</span>
-        </div>
-        <div class="hero-footer">
-          <span>AN INDEPENDENT BRAND</span>
-          <span>EST. WITH INTENTION</span>
-        </div>
-      </section>
+  <main>
+    <section class="intro">
+      <div class="intro-kicker"><span class="live-dot"></span> THE COLLECTOR'S EDITION</div>
+      <h1>Find your<br><em>next favorite.</em></h1>
+      <p>Collectible figures. Distinct characters. Delivered locally.</p>
+      <a class="shop-now" href="#store">SHOP THE COLLECTION <span>↓</span></a>
+    </section>
 
-      <section class="store-section" id="store" aria-labelledby="store-title">
-  <div class="store-heading"><div><p class="eyebrow">The first collection</p><h2 id="store-title">Collectibles with<br><em>character.</em></h2></div><p class="store-intro">Explore the opening selection of collectible figures. Add multiple quantities to your bag and place your order for local delivery.</p></div>
-  <p class="delivery-note">LOCAL DELIVERY · LITTLE ROCK &amp; NORTH LITTLE ROCK · $5 DELIVERY · FREE ON ORDERS $75+</p>
-  <div id="product-grid" class="product-grid" aria-live="polite"><p class="loading-note">Preparing the collection…</p></div>
-  <section class="cart-panel" id="cart-panel" aria-labelledby="cart-title"><div class="cart-heading"><h3 id="cart-title">Your bag</h3><span id="cart-subtotal">$0.00</span></div><div id="cart-items"><p class="empty-cart">Your bag is waiting for something good.</p></div>
-  <form id="checkout-form" class="checkout-form"><label for="customer-name">Full name</label><input id="customer-name" type="text" autocomplete="name" required maxlength="100" placeholder="Your full name"><label for="customer-email">Email for order updates</label><input id="customer-email" type="email" autocomplete="email" required placeholder="you@example.com"><label for="customer-phone">Phone number</label><input id="customer-phone" type="tel" autocomplete="tel" required placeholder="(501) 555-0123"><label for="delivery-address">Street address</label><input id="delivery-address" type="text" autocomplete="street-address" required maxlength="160" placeholder="Street address and apartment"><label for="delivery-city">Delivery city</label><select id="delivery-city" autocomplete="address-level2" required><option value="">Choose your delivery area</option><option>Little Rock</option><option>North Little Rock</option></select><label for="delivery-zip">ZIP code</label><input id="delivery-zip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required placeholder="72201"><input type="hidden" id="delivery-state" value="AR"><p class="checkout-hint">Delivery is limited to verified Little Rock and North Little Rock, Arkansas ZIP codes. $5 delivery under $75; free delivery at $75 or more. No card payments are collected online. Pay cash in person when your order is delivered.</p><button class="checkout-button" id="checkout-button" type="submit" disabled>Place order · Pay cash on delivery</button><p id="checkout-message" class="checkout-message" role="status"></p></form></section>
-</section>
-      <section class="story" id="story" aria-labelledby="story-title">
-        <p class="eyebrow">Our point of view</p>
-        <div class="story-content">
-          <h2 id="story-title">Prosperity is<br>something we <em>build.</em></h2>
-          <div class="story-note">
-            <p>
-              We bring together distinctive finds and collectibles with a focus on
-              quality, character, and the next chapter.
-            </p>
-            <p class="company-line">A brand of K Fuller International Inc.</p>
-          </div>
-        </div>
-      </section>
+    <section class="store-section" id="store" aria-labelledby="store-title">
+      <div class="section-heading"><div><span class="section-overline">CURATED FIGURES</span><h2 id="store-title">The collection<span class="period">.</span></h2></div><span class="edition-tag">SERIES 01</span></div>
+      <div class="delivery-strip"><span class="delivery-icon">✦</span><span><strong>Local delivery</strong><small>$5 delivery · Free on orders $75+</small></span><span class="delivery-area">LITTLE ROCK, AR</span></div>
+      <div id="product-grid" class="product-grid" aria-live="polite"><p class="loading-note">Loading the collection…</p></div>
+    </section>
 
-      <section class="launch-note" aria-label="Store status">
-        <span class="launch-mark" aria-hidden="true">BAP</span>
-        <p>The collection is open.<br><span>Place your local delivery order.</span></p>
-        <span class="launch-status"><span class="status-dot"></span> NOW ACCEPTING ORDERS</span>
-      </section>
-    </main>
+    <section class="cart-section" id="cart-panel" aria-labelledby="cart-title">
+      <div class="cart-title-row"><div><span class="section-overline">READY WHEN YOU ARE</span><h2 id="cart-title">Your bag<span class="period">.</span></h2></div><span class="bag-count" id="bag-count-label">0 ITEMS</span></div>
+      <div id="cart-items" class="cart-items"><p class="empty-cart">Your bag is empty. Find something you love.</p></div>
+      <div class="order-totals">
+        <div class="free-delivery-note" id="delivery-progress">Add items to get started.</div>
+        <div class="total-line"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
+        <div class="total-line"><span>Delivery</span><strong id="delivery-fee">$0.00</strong></div>
+        <div class="total-line grand-total"><span>Total due in cash</span><strong id="cart-total">$0.00</strong></div>
+      </div>
 
-    <a class="floating-cart" href="#cart-panel" aria-label="View shopping cart"> <span aria-hidden="true">▣</span> View cart <strong id="floating-cart-count">0</strong></a>
-    <footer class="site-footer">
-      <a class="footer-wordmark" href="/" aria-label="Before All Prosper home">BAP<span>.</span></a>
-      <p>BEFORE ALL PROSPER <span aria-hidden="true">·</span> K FULLER INTERNATIONAL INC.</p>
-      <p>© <span id="year"></span> ALL RIGHTS RESERVED</p>
-    </footer>
-  </body>
+      <div class="checkout-heading"><span class="section-overline">LOCAL DELIVERY CHECKOUT</span><p>Where should we bring your order?</p></div>
+      <form id="checkout-form" class="checkout-form">
+        <label for="customer-name">Full name</label><input id="customer-name" type="text" autocomplete="name" required maxlength="100" placeholder="Your full name">
+        <label for="customer-email">Email</label><input id="customer-email" type="email" autocomplete="email" required placeholder="you@example.com">
+        <label for="customer-phone">Phone number</label><input id="customer-phone" type="tel" autocomplete="tel" required placeholder="(501) 555-0123">
+        <label for="delivery-address">Street address</label><input id="delivery-address" type="text" autocomplete="street-address" required maxlength="160" placeholder="Street and apartment number">
+        <label for="delivery-city">City</label><select id="delivery-city" autocomplete="address-level2" required><option value="">Choose city</option><option>Little Rock</option><option>North Little Rock</option></select>
+        <div class="zip-state-row"><div><label for="delivery-zip">ZIP code</label><input id="delivery-zip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required placeholder="72201"></div><div><label>State</label><div class="state-field">Arkansas (AR)</div></div></div>
+        <input type="hidden" id="delivery-state" value="AR">
+        <div class="cash-note"><span class="cash-icon">$</span><span><strong>Cash only. No card required.</strong><small>Pay in person when your order is delivered. We’ll contact you to confirm your delivery.</small></span></div>
+        <button class="checkout-button" id="checkout-button" type="submit" disabled>Place cash order <span>→</span></button>
+        <p id="checkout-message" class="checkout-message" role="status"></p>
+        <p class="checkout-fineprint">Delivery is available only to verified addresses in Little Rock and North Little Rock, Arkansas. $5 delivery under $75; free delivery at $75 or more.</p>
+      </form>
+    </section>
+
+    <section class="brand-note"><span class="brand-note-mark">BAP</span><p>BEFORE ALL PROSPER<br><small>A brand of K Fuller International Inc.</small></p></section>
+  </main>
+
+  <a class="floating-cart" href="#cart-panel" aria-label="View bag"><span>YOUR BAG</span><strong id="floating-cart-count">0</strong><b id="floating-cart-total">$0.00</b></a>
+  <footer class="site-footer"><span>© <span id="year"></span> BEFORE ALL PROSPER</span><span>BUILT TO COLLECT.</span></footer>
+</body>
 </html>
