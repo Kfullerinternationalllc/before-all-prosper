@@ -4,6 +4,10 @@ const money = n => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const art=["panther","adam","hawk","killmonger","lawerence"];
 const state={products:[],cart:JSON.parse(localStorage.getItem("bap-cart")||"{}")};
+if(new URLSearchParams(location.search).get("checkout")==="success"){
+ const notice=document.createElement("p");notice.className="checkout-success";notice.textContent="Thank you. Stripe is confirming your payment; your order will appear in our system once confirmation is received.";
+ document.querySelector("main").prepend(notice);state.cart={};localStorage.removeItem("bap-cart");
+}
 function renderCart(){
  const rows=Object.entries(state.cart).filter(([,q])=>q>0);
  const subtotal=rows.reduce((sum,[id,q])=>sum+(state.products.find(p=>p.id===id)?.price||0)*q,0);
