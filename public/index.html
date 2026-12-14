@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#11130f">
-    <meta name="description" content="BEFORE ALL PROSPER — a new chapter is on the way.">
+    <meta name="description" content="BEFORE ALL PROSPER — collectible figures, local delivery, and cash payment upon delivery.">
     <title>BEFORE ALL PROSPER</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/styles.css">
@@ -16,7 +16,7 @@
         <span>BEFORE</span>
         <span>ALL PROSPER</span>
       </a>
-      <a class="header-link" href="#story">Our approach <span aria-hidden="true">↗</span></a>
+      <nav class="header-nav"><a class="header-link" href="#store">Shop</a><a class="header-link" href="#story">Our approach ↗</a><a class="cart-link" href="#store">Bag <span id="cart-count">0</span></a></nav>
     </header>
 
     <main>
@@ -43,15 +43,21 @@
         </div>
       </section>
 
+      <section class="store-section" id="store" aria-labelledby="store-title">
+  <div class="store-heading"><div><p class="eyebrow">The first collection</p><h2 id="store-title">Collectibles with<br><em>character.</em></h2></div><p class="store-intro">Explore the opening selection of collectible figures. Add multiple quantities to your bag and place your order for local delivery.</p></div>
+  <p class="delivery-note">LOCAL DELIVERY · LITTLE ROCK &amp; NORTH LITTLE ROCK · $5 DELIVERY · FREE ON ORDERS $75+</p>
+  <div id="product-grid" class="product-grid" aria-live="polite"><p class="loading-note">Preparing the collection…</p></div>
+  <section class="cart-panel" aria-labelledby="cart-title"><div class="cart-heading"><h3 id="cart-title">Your bag</h3><span id="cart-subtotal">$0.00</span></div><div id="cart-items"><p class="empty-cart">Your bag is waiting for something good.</p></div>
+  <form id="checkout-form" class="checkout-form"><label for="customer-name">Full name</label><input id="customer-name" type="text" autocomplete="name" required maxlength="100" placeholder="Your full name"><label for="customer-email">Email for order updates</label><input id="customer-email" type="email" autocomplete="email" required placeholder="you@example.com"><label for="customer-phone">Phone number</label><input id="customer-phone" type="tel" autocomplete="tel" required placeholder="(501) 555-0123"><label for="delivery-address">Street address</label><input id="delivery-address" type="text" autocomplete="street-address" required maxlength="160" placeholder="Street address and apartment"><label for="delivery-city">Delivery city</label><select id="delivery-city" autocomplete="address-level2" required><option value="">Choose your delivery area</option><option>Little Rock</option><option>North Little Rock</option></select><label for="delivery-zip">ZIP code</label><input id="delivery-zip" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" required placeholder="72201"><input type="hidden" id="delivery-state" value="AR"><p class="checkout-hint">Delivery is limited to verified Little Rock and North Little Rock, Arkansas ZIP codes. $5 delivery under $75; free delivery at $75 or more. No card payments are collected online. Pay cash in person when your order is delivered.</p><button class="checkout-button" id="checkout-button" type="submit" disabled>Place order · Pay cash on delivery</button><p id="checkout-message" class="checkout-message" role="status"></p></form></section>
+</section>
       <section class="story" id="story" aria-labelledby="story-title">
         <p class="eyebrow">Our point of view</p>
         <div class="story-content">
           <h2 id="story-title">Prosperity is<br>something we <em>build.</em></h2>
           <div class="story-note">
             <p>
-              We’re preparing the first chapter of BEFORE ALL PROSPER. The
-              storefront is in the works, and we look forward to sharing more
-              when it’s ready.
+              We bring together distinctive finds and collectibles with a focus on
+              quality, character, and the next chapter.
             </p>
             <p class="company-line">A brand of K Fuller International Inc.</p>
           </div>
@@ -60,8 +66,8 @@
 
       <section class="launch-note" aria-label="Store status">
         <span class="launch-mark" aria-hidden="true">BAP</span>
-        <p>Our store is getting ready.<br><span>Check back soon.</span></p>
-        <span class="launch-status"><span class="status-dot"></span> PRE-LAUNCH</span>
+        <p>The collection is open.<br><span>Place your local delivery order.</span></p>
+        <span class="launch-status"><span class="status-dot"></span> NOW ACCEPTING ORDERS</span>
       </section>
     </main>
 
